@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { DOWNLOAD_URL } from './release-config.mjs';
 const html=fs.readFileSync('site/index.html','utf8');
 assert.ok(html.includes('Creative'),'Published headline missing');
 assert.ok(!html.includes('<title>Dream Motion'),'Old page title survived');
@@ -11,6 +12,7 @@ const report=JSON.parse(fs.readFileSync('reports/export.json'));
 assert.ok(report.pages?.some(page=>page.route==='terms'),'Published privacy page was not exported');
 for(const page of report.pages){
   const source=fs.readFileSync(path.join('site',page.file),'utf8');
+  for (const match of source.matchAll(/href="(https:\/\/github\.com\/hellojulian\/vivid-flow\/releases\/download\/[^"]+)"/g)) assert.equal(match[1], DOWNLOAD_URL, 'Stale download link on '+page.file);
   assert.ok(!source.includes('id="__framer-badge-container"'),'Hosted badge remains on '+page.file);
   assert.ok(!source.includes('https://events.framer.com/script'),'Hosted analytics remains on '+page.file);
   assert.ok(!source.includes('https://decisive-adapts-589437.framer.app'),'Source-site URL remains on '+page.file);
@@ -42,6 +44,7 @@ for(const asset of report.assets){
   }
   if(/\.mjs$/.test(file)){
     const js=fs.readFileSync(file,'utf8');
+    for (const match of js.matchAll(/https:\/\/github\.com\/hellojulian\/vivid-flow\/releases\/download\/[^\s"'`<>\\]+?\.dmg(?:\?[^\s"'`<>\\]*)?/g)) assert.equal(match[0], DOWNLOAD_URL, 'Stale hydrated download link in '+asset.local);
     if(js.includes('MobileStack')){
       assert.ok(!/children:`(?:Testimonials|Pricing|About)`/.test(js),'Template mobile links remain in hydrated navigation');
       for(const label of ['Overview','Use Cases','Examples','Download for Mac'])assert.ok(js.includes('children:'+JSON.stringify(label)),'Missing mobile navigation item: '+label);

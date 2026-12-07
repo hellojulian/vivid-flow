@@ -8,7 +8,7 @@ A macOS creative workspace for AI ideation, moodboards, and connected visual wor
 
 Download the universal DMG from Releases, open it, and drag Vivid Flow into Applications. The build includes Apple Silicon and Intel binaries. See the current release notes for supported macOS versions and verification details.
 
-The app is Developer ID signed but not notarized. See the release notes and [Apple's instructions](https://support.apple.com/en-au/102445) for opening an app you trust.
+The 7 December 2026 rebuild is Developer ID signed and notarized by Apple. It requires macOS 13 or later and runs natively on Apple Silicon or Intel. The DMG and ZIP include the app’s stapled notarization ticket; checksums are supplied with the release.
 
 Open Settings and enter your own fal API key. Generation uses your fal account and credits. The app stores content locally; reference media and prompts used for generation are sent to fal.
 
@@ -25,6 +25,8 @@ node scripts/preview.mjs
 ```
 
 Open `http://127.0.0.1:3320/vivid-flow/`.
+
+Download URLs are configured in `scripts/release-config.mjs` and applied to both static buttons and hydrated desktop/mobile navigation. Update that file when changing the release version or build.
 
 ### Refresh from the published page
 

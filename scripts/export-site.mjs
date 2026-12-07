@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {parse} from '@babel/parser';
+import { DOWNLOAD_URL, updateDownloadLinks, versionRuntimeLinks } from './release-config.mjs';
 import {updatePrivacyHTML,updatePrivacyRuntime} from './privacy-content.mjs';
 
 const SOURCE='https://decisive-adapts-589437.framer.app/';
@@ -65,7 +66,7 @@ function patchNavigation(text){
     'framer-1joxpu9':{before:'About',label:'Overview',href:{hash:':kIdsWxA43',webPageId:'augiA20Il'}},
     'framer-ugiv11':{before:'Features',label:'Use Cases',href:{hash:':neevpaqA3',webPageId:'augiA20Il'}},
     'framer-rkimcr':{before:'Testimonials',label:'Examples',href:{hash:':lsqKdDuWt',webPageId:'augiA20Il'}},
-    'framer-172h146':{before:'Pricing',label:'Download for Mac',href:'https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.dmg'},
+    'framer-172h146':{before:'Pricing',label:'Download for Mac',href:DOWNLOAD_URL},
     'framer-1kvcv6d':{before:'FAQ',label:'FAQ',href:{hash:':EArIols72',webPageId:'augiA20Il'}},
   };
   const changes=[];let updated=0;
@@ -110,7 +111,7 @@ function patchMobileHTML(html){
     ['framer-1joxpu9','About','Overview',BASE+'#features'],
     ['framer-ugiv11','Features','Use Cases',BASE+'#usecases'],
     ['framer-rkimcr','Testimonials','Examples',BASE+'#pricing-1'],
-    ['framer-172h146','Pricing','Download for Mac','https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.dmg'],
+    ['framer-172h146','Pricing','Download for Mac',DOWNLOAD_URL],
   ];
   for(const [className,before,label,href]of links){
     let offset=0;
@@ -185,6 +186,7 @@ while(true){
   if(assets.size>400)throw new Error('Unexpected asset graph size; review dependencies.');
 }
 function rewrite(text){
+  text=updateDownloadLinks(text);
   // Desktop/mobile use-case sections share the public navigation anchor.
   text=text.replaceAll('usecases-1','usecases');
   // Longer strings first, so a base URL cannot consume a queried variant.
@@ -199,10 +201,10 @@ function rewrite(text){
 fs.rmSync(path.join(OUTPUT,'assets'),{recursive:true,force:true});
 for(const asset of assets.values()){
   const file=path.join(OUTPUT,asset.local);fs.mkdirSync(path.dirname(file),{recursive:true});
-  fs.writeFileSync(file,asset.text!==undefined?rewrite(asset.text):asset.binary);
+  fs.writeFileSync(file,asset.text!==undefined?versionRuntimeLinks(rewrite(asset.text)):asset.binary);
 }
 const entry=[...assets.values()].find(asset=>new URL(asset.url).pathname.includes('/script_main.'));
-const revision=entry?crypto.createHash('sha256').update(rewrite(entry.text)).digest('hex').slice(0,12):null;
+const revision=entry?crypto.createHash('sha256').update(versionRuntimeLinks(rewrite(entry.text))).digest('hex').slice(0,12):null;
 // No host badge is mounted: the copied site's bootstrap no longer starts it.
 function removeBadgeElement(document){
   const start=document.indexOf('<div id="__framer-badge-container"');
@@ -222,7 +224,7 @@ for(const page of pages){
   html=updatePrivacyHTML(html);
   html=html.replaceAll('#testimonials','#pricing-1');
   html=html.replace('</head>','<link rel="stylesheet" href="/vivid-flow/hosting.css"><style>html{scroll-padding-top:100px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>');
-  const file=path.join(OUTPUT,page.file);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
+  const file=path.join(OUTPUT,page.file);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,versionRuntimeLinks(html));
 }
 fs.writeFileSync(path.join(OUTPUT,'.nojekyll'),'');
 fs.writeFileSync(path.join(OUTPUT,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+TARGET+'sitemap.xml\n');
