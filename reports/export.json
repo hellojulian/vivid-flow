@@ -816,5 +816,10 @@
     }
   ],
   "hostBadgeBootstrapRemoved": true,
-  "hostEditorAndAnalyticsBootstrapRemoved": true
+  "hostEditorAndAnalyticsBootstrapRemoved": true,
+  "localContentUpdates": [
+    "Replace Daydreamer rights text with Vivid Flow controls, deletion and privacy contact",
+    "Correct policy revision date",
+    "Identify Framer and GitHub Pages hosting"
+  ]
 }

@@ -27,6 +27,9 @@ for(const page of report.pages){
 const privacy=fs.readFileSync('site/terms/index.html','utf8');
 assert.ok(privacy.includes('Google Drive backup'),'Updated privacy content missing');
 assert.ok(privacy.includes('hi@studiohola.au'),'Privacy contact missing');
+assert.ok(privacy.includes('You can edit or delete supported prompts'),'Vivid Flow content controls missing');
+assert.ok(privacy.includes('Existing Drive backups must be deleted separately'),'Drive deletion instructions missing');
+assert.ok(!/Google Calendar|itinerar|shared-link management tokens|local plans and notes/i.test(privacy),'Daydreamer policy content remains');
 assert.ok(fs.readFileSync('site/sitemap.xml','utf8').includes(report.target+'terms'),'Privacy URL missing from sitemap');
 for(const asset of report.assets){
   const file=path.join('site',asset.local);

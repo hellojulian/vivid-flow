@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {parse} from '@babel/parser';
+import {updatePrivacyHTML,updatePrivacyRuntime} from './privacy-content.mjs';
 
 const SOURCE='https://decisive-adapts-589437.framer.app/';
 const TARGET='https://hellojulian.github.io/vivid-flow/';
@@ -175,6 +176,7 @@ while(true){
       let text=bytes.toString('utf8');
       if(new URL(asset.url).pathname.includes('/script_main.'))text=patchMain(text);
       text=patchNavigation(text);
+      text=updatePrivacyRuntime(text);
       asset.text=text;discover(text,asset.url);
     }else asset.binary=bytes;
     asset.status='ready';downloaded++;
@@ -217,6 +219,7 @@ for(const page of pages){
   if(entry)html=html.replaceAll(BASE+entry.local,BASE+entry.local+'?v='+revision);
   html=removeBadgeElement(html);
   html=patchMobileHTML(html);
+  html=updatePrivacyHTML(html);
   html=html.replaceAll('#testimonials','#pricing-1');
   html=html.replace('</head>','<link rel="stylesheet" href="/vivid-flow/hosting.css"><style>html{scroll-padding-top:100px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>');
   const file=path.join(OUTPUT,page.file);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
