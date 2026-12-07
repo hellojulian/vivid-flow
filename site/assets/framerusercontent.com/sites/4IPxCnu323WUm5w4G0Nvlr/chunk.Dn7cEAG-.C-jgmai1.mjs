@@ -1,4 +1,4 @@
-import{t as e}from"./rolldown-runtime.CsN_8e7u.mjs";import{_t as t,bt as n,gt as r,ht as i,vt as a,yt as o}from"./framer.C652veif.mjs";function s(e){let t=!1,n;return{get value(){return t||=(n=e(),!0),n}}}function c(e,t){return r.variable(...e.flatMap(e=>[`${e}-rgb`,e]),t)}function l(e,t){return`${e} > ${t}, ${e} > .ssr-variant > ${t}`}function u(){return i.current()===i.preview?M.value:j.value}function d(e,t){let n=i.current()===i.preview?M.value:j.value;for(let r of n)o(r,e,t)}var f,p,m,h,g,_,v,y,b,x,S,C,w,T,E,D,O,k,A,j,M;function N(){return(N=e((()=>{a(),f=`--framer-will-change-override`,p=`--framer-will-change-effect-override`,m=`--framer-will-change-filter-override`,h=`--overflow-clip-fallback`,g=`--one-if-corner-shape-supported`,_=[`[data-framer-component-type="DeprecatedRichText"] { cursor: inherit; }`,`
+import{t as e}from"./rolldown-runtime.Bi-D_2cA.mjs";import{_t as t,bt as n,gt as r,vt as i,xt as a,yt as o}from"./framer.CQidg70Y.mjs";function s(e){let t=!1,n;return{get value(){return t||=(n=e(),!0),n}}}function c(e,n){return t.variable(...e.flatMap(e=>[`${e}-rgb`,e]),n)}function l(e,t){return`${e} > ${t}, ${e} > .ssr-variant > ${t}`}function u(){return r.current()===r.preview?M.value:j.value}function d(e,t){let i=r.current()===r.preview?M.value:j.value;for(let r of i)n(r,e,t)}var f,p,m,h,g,_,v,y,b,x,S,C,w,T,E,D,O,k,A,j,M;function N(){return(N=e((()=>{o(),f=`--framer-will-change-override`,p=`--framer-will-change-effect-override`,m=`--framer-will-change-filter-override`,h=`--overflow-clip-fallback`,g=`--one-if-corner-shape-supported`,_=[`[data-framer-component-type="DeprecatedRichText"] { cursor: inherit; }`,`
 [data-framer-component-type="DeprecatedRichText"] .text-styles-preset-reset {
     --framer-font-family: Inter, Inter Placeholder, sans-serif;
     --framer-font-style: normal;
@@ -161,9 +161,9 @@ import{t as e}from"./rolldown-runtime.CsN_8e7u.mjs";import{_t as t,bt as n,gt as
 }
 `],v={display:`inline-block`},y=`--framer-text-fill-shadow`,b=`--framer-text-fill-text-shadow`,x={display:`block`},S=[`
         [data-framer-component-type="RichTextContainer"] {
-            display: ${t.display};
-            flex-direction: ${t.flexDirection};
-            justify-content: ${t.justifyContent};
+            display: ${i.display};
+            flex-direction: ${i.flexDirection};
+            justify-content: ${i.justifyContent};
             outline: none;
             flex-shrink: 0;
             /* Stops the variables of an outer text layer from reaching the gradient text fills of
@@ -632,7 +632,7 @@ import{t as e}from"./rolldown-runtime.CsN_8e7u.mjs";import{_t as t,bt as n,gt as
         }
     `,`
         ol.framer-text > li.framer-text {
-            padding-inline-start: calc(calc(var(${n}, 1) + 1) * 1ch);
+            padding-inline-start: calc(calc(var(${a}, 1) + 1) * 1ch);
         }
     `,`
         ol.framer-text > li.framer-text::before {
@@ -829,4 +829,4 @@ NavigationContainer
         padding: 0;
         background: none;
 }`,...o,d,`.framer-lightbox-container { opacity: 1 !important; pointer-events: auto !important; }`,...k,v]},j=/* @__PURE__ */ s(()=>A(!1)),M=/* @__PURE__ */ s(()=>A(!0))})))()}N();export{M as combinedCSSRulesForPreview,u as getCombinedCSSRules,d as injectComponentCSSRulesWithSheet};
-//# sourceMappingURL=chunk.DD64dNej.kSGp993f.mjs.map
+//# sourceMappingURL=chunk.Dn7cEAG-.C-jgmai1.mjs.map

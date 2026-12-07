@@ -5,7 +5,8 @@ http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');let local=decodeURIComponent(url.pathname);
  if(local==='/'){res.writeHead(302,{Location:'/vivid-flow/'});res.end();return;}
  if(local.startsWith('/vivid-flow/'))local=local.slice('/vivid-flow/'.length);else{res.writeHead(404);res.end('Not found');return;}
- const file=path.resolve(root,local||'index.html');
+ let file=path.resolve(root,local||'index.html');
+ if(fs.existsSync(file)&&fs.statSync(file).isDirectory()){if(!url.pathname.endsWith('/')){res.writeHead(302,{Location:url.pathname+'/'+url.search});res.end();return;}file=path.join(file,'index.html');}
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return;}
  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});fs.createReadStream(file).pipe(res);
 }).listen(3320,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:3320/vivid-flow/'));

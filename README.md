@@ -16,7 +16,7 @@ Open Settings and enter your own fal API key. Generation uses your fal account a
 
 `site/` contains the static website and its local images, fonts, and published runtime assets. It is deployed to GitHub Pages by `.github/workflows/pages.yml`. Application files, runtime data, and API keys are not part of this repository or deployment.
 
-The export preserves the published page's responsive layout and interactions. Host-only badge, analytics, and editor bootstrap are excluded. `site/hosting.css` fixes small-screen navigation clipping. Export provenance is recorded in `reports/export.json`.
+The export preserves the published pages' responsive layout and interactions, including the privacy page at `/terms/`. Routes are discovered from the source sitemap and rewritten for the GitHub Pages project path. Host-only badge, analytics, and editor bootstrap are excluded. `site/hosting.css` fixes small-screen navigation clipping. Export provenance and page hashes are recorded in `reports/export.json`.
 
 ### Preview
 

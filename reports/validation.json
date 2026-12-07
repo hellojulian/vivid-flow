@@ -1,24 +1,35 @@
 {
-  "checkedOn": "2026-11-26",
-  "localURL": "http://127.0.0.1:3320/vivid-flow/",
-  "testedViewports": [
-    {
-      "name": "desktop",
-      "viewport": 1440,
-      "documentWidth": 1440,
-      "badgePresent": false
-    },
-    {
-      "name": "mobile",
-      "viewport": 390,
-      "documentWidth": 390,
-      "badgePresent": false
-    }
+  "checkedAt": "2026-12-07T07:59:24.881Z",
+  "source": "https://decisive-adapts-589437.framer.app/",
+  "target": "https://hellojulian.github.io/vivid-flow/",
+  "pages": [
+    "/vivid-flow/",
+    "/vivid-flow/terms/"
   ],
-  "failedRequests": [],
-  "externalAssetRequests": [],
-  "brokenImagesAfterScrolling": [],
-  "faqAccordionOpened": true,
-  "mobileNavigation": "Visually checked after correcting clipped desktop navigation",
-  "downloadURL": "https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.dmg"
+  "staticChecks": "passed",
+  "browserChecks": {
+    "desktopViewport": 1280,
+    "mobileViewport": 390,
+    "horizontalOverflow": false,
+    "brokenImages": 0,
+    "consoleErrors": 0,
+    "framerBadgePresent": false,
+    "mobileNavigation": [
+      "Overview",
+      "Use Cases",
+      "Examples",
+      "FAQ",
+      "Download for Mac"
+    ],
+    "sectionTargetsPresent": [
+      "features",
+      "usecases",
+      "pricing-1",
+      "faq-1"
+    ],
+    "privacyDirectLoad": "passed",
+    "privacyToHomepageNavigation": "passed"
+  },
+  "credentialScan": "passed",
+  "sourceContentNote": "Published source still includes Daydreamer-related wording in Your rights. Content mirrored as published."
 }
