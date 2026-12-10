@@ -1,24 +1,63 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/hellojulian/vivid-flow/main/site/assets/framerusercontent.com/images/wAvnuudwNQhxiVwfkxSbaQqzrY-402af4974e.png" alt="Vivid Flow creative workspace" width="100%">
+
 # Vivid Flow
 
-A macOS creative workspace for AI ideation, moodboards, and connected visual workflows.
+**Where ideas connect and creativity takes shape.**
 
-[Visit the website](https://hellojulian.github.io/vivid-flow/) · [Download the latest release](https://github.com/hellojulian/vivid-flow/releases/latest)
+A visual workspace for AI ideation, moodboards and connected creative workflows.
 
-## Install the app
+[**Download for Mac · v0.1.2**](https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.dmg) · [Explore the website](https://hellojulian.github.io/vivid-flow/) · [All releases](https://github.com/hellojulian/vivid-flow/releases)
 
-Download the universal DMG from Releases, open it, and drag Vivid Flow into Applications. The build includes Apple Silicon and Intel binaries. See the current release notes for supported macOS versions and verification details.
+Apple Silicon & Intel · macOS 13+
 
-The 7 December 2026 rebuild is Developer ID signed and notarized by Apple. It requires macOS 13 or later and runs natively on Apple Silicon or Intel. The DMG and ZIP include the app’s stapled notarization ticket; checksums are supplied with the release.
+</div>
 
-Open Settings and enter your own fal API key. Generation uses your fal account and credits. The app stores content locally; reference media and prompts used for generation are sent to fal.
+---
 
-## Website
+## A canvas for creative possibilities
 
-`site/` contains the static website and its local images, fonts, and published runtime assets. It is deployed to GitHub Pages by `.github/workflows/pages.yml`. Application files, runtime data, and API keys are not part of this repository or deployment.
+Vivid Flow brings visual exploration and reusable AI workflows together in a single desktop environment. Move from a loose creative direction to a connected sequence of generative tools without losing sight of the bigger picture.
 
-The export preserves the published pages' responsive layout and interactions, including the privacy page at `/terms/`. Routes are discovered from the source sitemap and rewritten for the GitHub Pages project path. Host-only badge, analytics, and editor bootstrap are excluded. `site/hosting.css` fixes small-screen navigation clipping. Export provenance and page hashes are recorded in `reports/export.json`.
+- **Ideate** — explore images and videos on a flexible visual canvas.
+- **Node editor** — connect image, video and 3D generation stages into reusable workflows.
+- **Moodboards** — bring visual references together to explore an aesthetic.
+- **Prompt library** — curate and reuse creative prompts.
+- **Media and 3D previews** — inspect generated assets within the workspace.
+- **Saved workflows** — return to creative experiments and build on them.
 
-### Preview
+## Download Vivid Flow
+
+| | Current release |
+| :--- | :--- |
+| Version | **0.1.2** |
+| Architecture | Universal: Apple Silicon & Intel |
+| System requirements | macOS 13 or later |
+| Distribution | Developer ID signed and Apple-notarised |
+| Installer | [Download DMG](https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.dmg) · [ZIP](https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/vivid-flow-0.1.2-universal.zip) |
+| Verification | [SHA-256 checksums](https://github.com/hellojulian/vivid-flow/releases/download/v0.1.2/sha256sums.txt) |
+
+Open the DMG and drag Vivid Flow into Applications. Quit the app before replacing an earlier installation; existing work remains in its application-data folder.
+
+To use generation, add your own fal API key in Settings. Generation uses your provider account and credits. Content is stored locally; prompts and reference media used for generation are sent to fal.
+
+## What's new
+
+The notarised 7 December 2026 rebuild introduces refined workspace interfaces, improved onboarding, safer workspace saves and recovery, and security improvements.
+
+[Read full release notes and verification limitations](https://github.com/hellojulian/vivid-flow/releases/tag/v0.1.2)
+
+## About this repository
+
+This public repository hosts the Vivid Flow marketing website and release downloads. Application files, runtime data and API keys are not part of the website repository or deployment.
+
+<details>
+<summary>Website maintenance and deployment</summary>
+
+`site/` contains the static website, local images, fonts and published runtime assets. GitHub Pages deploys it via `.github/workflows/pages.yml`. The export preserves responsive layout, interactions and the privacy page at `/terms/`. Host-only badge, analytics and editor bootstrap are excluded. `site/hosting.css` fixes small-screen navigation clipping; export provenance and page hashes are recorded in `reports/export.json`.
+
+### Local preview
 
 ```sh
 node scripts/preview.mjs
@@ -28,7 +67,7 @@ Open `http://127.0.0.1:3320/vivid-flow/`.
 
 Download URLs are configured in `scripts/release-config.mjs` and applied to both static buttons and hydrated desktop/mobile navigation. Update that file when changing the release version or build.
 
-### Refresh from the published page
+### Refresh from Framer
 
 After publishing changes in Framer:
 
@@ -38,6 +77,18 @@ npm run export
 npm run check
 ```
 
-Review desktop/mobile layout and interactions before committing. The exporter mirrors assets into `site/`; GitHub Pages does not depend on the original asset CDN at runtime. It uses `/vivid-flow/` as the project base path.
+Review desktop/mobile layout and interactions before committing. The exporter mirrors assets into `site/`; GitHub Pages does not depend on the original asset CDN at runtime. Routes are discovered from the source sitemap and rewritten using the `/vivid-flow/` project base path.
 
-Push reviewed changes to `main` to deploy. A deployment can also be started from the Actions page using **Deploy Vivid Flow website**.
+Push reviewed changes to `main` to deploy, or run **Deploy Vivid Flow website** from Actions.
+
+</details>
+
+---
+
+<div align="center">
+
+**Designed and developed by Studio Hola**
+
+[Project case study](https://studiohola.au/work/vivid-flow) · [Studio Hola](https://studiohola.au/)
+
+</div>
