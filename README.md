@@ -27,6 +27,10 @@ Vivid Flow brings visual exploration and reusable AI workflows together in a sin
 - **Media and 3D previews** — inspect generated assets within the workspace.
 - **Saved workflows** — return to creative experiments and build on them.
 
+## Design and development
+
+An independent Studio Hola product by Jules Conway. I designed and built the creative workspace around two complementary interaction models: a free-form canvas for visual exploration and a node editor for repeatable generative workflows. The design challenge is making powerful model chaining approachable without sacrificing the flexibility of an exploratory creative process.
+
 ## Download Vivid Flow
 
 | | Current release |
