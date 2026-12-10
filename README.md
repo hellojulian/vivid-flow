@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hellojulian/vivid-flow/main/site/assets/framerusercontent.com/images/wAvnuudwNQhxiVwfkxSbaQqzrY-402af4974e.png" alt="Vivid Flow creative workspace" width="100%">
+<img src="readme-images/hero-rounded.svg" alt="Vivid Flow creative workspace" width="100%">
 
 # Vivid Flow
 
