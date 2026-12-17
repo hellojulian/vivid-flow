@@ -29,3 +29,44 @@ html { scroll-padding-top: 110px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* Keep the hero's animated rich text on a consistent, responsive baseline. */
+#hero {
+  --vf-hero-heading-size: clamp(28px, 9vw, 60px);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(120px, 18vh, 160px);
+  padding-bottom: clamp(80px, 13vh, 112px);
+}
+#hero [data-framer-name="Heading"] {
+  --framer-paragraph-spacing: 0px !important;
+}
+#hero [data-framer-name="Heading"] h1.framer-text,
+#hero [data-framer-name="Heading"] h1.framer-text span.framer-text {
+  --framer-font-size: var(--vf-hero-heading-size) !important;
+  --framer-line-height: 1.02 !important;
+}
+#hero [data-framer-name="Heading"] h1.framer-text span.framer-text[style*="Instrument Serif"] {
+  --framer-font-size: calc(var(--vf-hero-heading-size) * 1.033333) !important;
+}
+#hero [data-framer-name="Heading"] h1 span:empty {
+  display: none !important;
+}
+#hero > [data-framer-name="Content"] {
+  gap: clamp(20px, 2.5vw, 32px);
+}
+#hero > [data-framer-name="Content"] > [data-framer-name="Text"] {
+  gap: clamp(12px, 1.5vw, 16px);
+}
+#hero .framer-iym0dr {
+  bottom: clamp(24px, 7vh, 64px);
+}
+@media (max-width: 809.98px) {
+  #hero {
+    padding-top: clamp(120px, 18vh, 144px);
+  }
+  #hero .framer-16mz8ww p.framer-text {
+    --framer-line-height: 1.3 !important;
+  }
+}
