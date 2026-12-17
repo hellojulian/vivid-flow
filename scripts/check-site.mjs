@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { DOWNLOAD_URL } from './release-config.mjs';
 const html=fs.readFileSync('site/index.html','utf8');
 assert.ok(html.includes('Creative'),'Published headline missing');
+assert.ok(html.includes('See Vivid\u00a0Flow in '),'Creations heading must keep the product name together');
 assert.ok(!html.includes('<title>Dream Motion'),'Old page title survived');
 assert.ok(!html.includes('https://events.framer.com/script'),'Hosted analytics bootstrap remains');
 assert.ok(!html.includes('id="__framer-badge-container"'),'Hosted badge mount remains');
@@ -45,6 +46,7 @@ for(const asset of report.assets){
   if(/\.mjs$/.test(file)){
     const js=fs.readFileSync(file,'utf8');
     for (const match of js.matchAll(/https:\/\/github\.com\/hellojulian\/vivid-flow\/releases\/download\/[^\s"'`<>\\]+?\.dmg(?:\?[^\s"'`<>\\]*)?/g)) assert.equal(match[0], DOWNLOAD_URL, 'Stale hydrated download link in '+asset.local);
+    if(js.includes('framer-hwj3cv')) assert.ok(js.includes('See Vivid\u00a0Flow in '), 'Hydrated Creations heading must keep the product name together');
     if(js.includes('MobileStack')){
       assert.ok(!/children:`(?:Testimonials|Pricing|About)`/.test(js),'Template mobile links remain in hydrated navigation');
       for(const label of ['Overview','Use Cases','Examples','Download for Mac'])assert.ok(js.includes('children:'+JSON.stringify(label)),'Missing mobile navigation item: '+label);

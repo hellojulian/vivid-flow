@@ -189,6 +189,8 @@ function rewrite(text){
   text=updateDownloadLinks(text);
   // Desktop/mobile use-case sections share the public navigation anchor.
   text=text.replaceAll('usecases-1','usecases');
+  // Keep the product name together in the Creations heading, including hydration.
+  text=text.replaceAll('See Vivid Flow in ', 'See Vivid\u00a0Flow in ');
   // Longer strings first, so a base URL cannot consume a queried variant.
   for(const asset of [...assets.values()].sort((a,b)=>b.url.length-a.url.length)){
     const local=BASE+asset.local;
